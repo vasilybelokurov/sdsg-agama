@@ -2,9 +2,9 @@
 
 Prebuilt [AGAMA](https://github.com/GalacticDynamics-Oxford/Agama) wheels for the
 Cambridge Part II course *Stellar Dynamics and Structure of Galaxies* (SDSG), so that
-students on Windows and macOS can install AGAMA without a C++ compiler.
+students on Windows, macOS and Linux can install AGAMA without a C++ compiler.
 
-**Students: follow [GUIDE.md](GUIDE.md).** Maintainers: see [MAINTAINING.md](MAINTAINING.md).
+**Students: follow [GUIDE.md](GUIDE.md) (Windows, macOS) or [GUIDE_LINUX.md](GUIDE_LINUX.md) (Linux).** Maintainers: see [MAINTAINING.md](MAINTAINING.md).
 
 ## What is built
 
@@ -15,6 +15,12 @@ students on Windows and macOS can install AGAMA without a C++ compiler.
 | macOS 11+ Intel | `cp312-macosx_11_0_x86_64` | single-threaded (no OpenMP) |
 
 All wheels require **Python 3.12** and are tested with **numpy 2.3** from conda-forge.
+
+**Linux** is not built here: [GUIDE_LINUX.md](GUIDE_LINUX.md) installs the `linux_x86_64` wheels
+(cp312, cp313) made for Google Colab by
+[galactic-dynamics-tutorial](https://github.com/vasilybelokurov/galactic-dynamics-tutorial/releases/tag/agama-wheels),
+AGAMA commit `f302756`, which need glibc ≥ 2.38 (Ubuntu 24.04+, Debian 13+, Fedora 39+).
+`.github/workflows/guide-linux-test.yml` runs that guide word for word on five distributions every Monday.
 
 ## How the wheels are made
 

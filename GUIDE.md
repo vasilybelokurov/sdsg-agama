@@ -1,5 +1,7 @@
 # Installing AGAMA for SDSG (Windows and macOS)
 
+*On Linux, follow [GUIDE_LINUX.md](GUIDE_LINUX.md) instead.*
+
 This takes about 15 minutes, most of it downloading. You do **not** need a C++ compiler,
 Visual Studio or Xcode: AGAMA comes prebuilt for the course.
 

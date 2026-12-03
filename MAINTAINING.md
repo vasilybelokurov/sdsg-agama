@@ -31,6 +31,26 @@ docs/index.html (GitHub Pages)  -- links with #sha256=... -->  release "v1" asse
 Both run `tests/test_course.py` (19 analytic checks covering every AGAMA feature used in the
 course notebooks; any failure fails the job) and `tests/smoke.ipynb` through Jupyter.
 
+### Linux (added 2026-12-03)
+
+[GUIDE_LINUX.md](GUIDE_LINUX.md) installs wheels from **another repository**:
+release `agama-wheels` of
+[galactic-dynamics-tutorial](https://github.com/vasilybelokurov/galactic-dynamics-tutorial/releases/tag/agama-wheels),
+built there by `.github/workflows/agama-wheels.yml` for Google Colab (AGAMA `f302756`, Ubuntu 24.04,
+static GSL, `-march=x86-64-v2`, tag `linux_x86_64`). Do not delete or rename that release.
+
+- `guide-linux-test.yml` (push to the guide or workflow; Mondays 06:00 UTC; manual) extracts the
+  guide's ```bash blocks between `<!-- begin:conda|venv -->` markers, runs them in fresh containers
+  (conda: Ubuntu 24.04, Debian 13, Fedora, Arch, openSUSE Leap 15.6; venv: Ubuntu 24.04, Debian 13),
+  then runs `tests/test_course.py` and `tests/smoke.ipynb`. Results are in the guide's "Tested on" table.
+- Known limits, found by CI on 2026-12-03: the wheels need **glibc ≥ 2.38** (fail on Ubuntu 22.04,
+  Debian 12, Rocky 9 with `GLIBC_2.38 not found`); the venv route needs the distribution's
+  `libgomp` (conda provides it); no `aarch64` wheel.
+- Linux students therefore run AGAMA `f302756`, Windows/macOS students `60d8d8b`; all 19
+  `test_course.py` checks pass on both.
+- To lift the glibc limit and bundle `libgomp`: build a `manylinux_2_28` cp312 wheel at `60d8d8b`
+  here (cibuildwheel/auditwheel) and add it to the index, so all platforms use the same command.
+
 ## 3. If the weekly `guide-test` fails
 
 GitHub sends failure notifications for a scheduled workflow to the user who last edited its

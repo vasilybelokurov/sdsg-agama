@@ -153,7 +153,17 @@ The code blocks of this page are extracted and run word for word by
 containers, followed by `tests/test_course.py` and `tests/smoke.ipynb`.
 
 <!-- tested-table -->
-(results pending)
+Run of 2026-12-03 (AGAMA 1.0.161, run 47098017287). PASS means the AGAMA check printed `PASS`,
+all 19 checks of `tests/test_course.py` passed and `tests/smoke.ipynb` ran.
+
+| Distribution | glibc | Route A (conda, Python 3.12) | Route B (system Python) |
+|---|---|---|---|
+| Ubuntu 24.04 | 2.39 | PASS | PASS (3.12) |
+| Debian 13 | 2.41 | PASS | PASS (3.13) |
+| Fedora 45 | 2.44 | PASS | not applicable (system Python 3.15) |
+| Arch Linux | 2.44 | PASS | not tested |
+| openSUSE Leap 15.6 | 2.38 | PASS | not tested |
+| Ubuntu 22.04, Debian 12, Rocky Linux 9 | 2.34–2.36 | FAIL (`GLIBC_2.38 not found`; earlier run) | — |
 
 ---
 
